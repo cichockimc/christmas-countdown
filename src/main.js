@@ -1055,7 +1055,7 @@ function start() {
   // --- loop -----------------------------------------------------------------
   let prevMs = performance.now();
   function frame(ms) {
-    const dt = Math.min(Math.max((ms - prevMs) / 1000, 0), 0.05);
+    const dt = Math.min(Math.max((ms - prevMs) / 1000, 0), 0.1);
     prevMs = ms;
     t += dt;
     U.time.value = t;
@@ -1094,6 +1094,14 @@ function start() {
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+
+  // Browsers pause animation frames in background tabs, so the tab title keeps
+  // counting on a timer of its own.
+  const tickText = () => {
+    updateText(getState(now()));
+    setTimeout(tickText, 1000 - (Date.now() % 1000) + 5);
+  };
+  tickText();
 }
 
 if (webglAvailable()) {
