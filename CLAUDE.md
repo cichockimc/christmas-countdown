@@ -4,7 +4,6 @@ Static site on GitHub Pages (branch `main`, repository root of the public repo).
 
 - `/` home page linking to each version
 - `/claude/` three.js version
-- `/codex/` reserved, not published
 - `/kreska/` hand-drawn version, built under the KRESKA rules below
 - `/patchwork/` family version, also built under the KRESKA rules (its own stage classes: `s-early`, `s-mid`, `s-week`, `s-eve`, `s-day`)
 

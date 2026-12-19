@@ -10,7 +10,6 @@ Every page is password-protected: the HTML in this repository is encrypted with 
 | --- | --- |
 | `/` | Home page with a link to each version |
 | [`/claude/`](https://cichockimc.github.io/christmas-countdown/claude/) | Claude version (Claude Opus 5.5), published 19 December 2026, 03:59 GMT |
-| `/codex/` | Reserved for the Codex version, not published yet |
 | `/kreska/` | Kreska version (Claude), hand-drawn, published 19 December 2026, 05:06 GMT |
 | `/patchwork/` | Family version (Claude Opus 5.5), published 19 December 2026, 06:00 GMT |
 
@@ -40,6 +39,6 @@ npm run build   # bundles src/main.js into app.js
 
 Commit `claude/app.js` after building. GitHub Pages serves the repository root of `main` of the public repository, which holds the encrypted output of `build.sh`.
 
-## Adding the Codex version
+## Adding a version
 
-Put its files in `codex/` with an `index.html` (in the private source repository). Then, in the root `index.html`, turn that card into a link: change its `<div class="card inactive" aria-disabled="true">` to `<a class="card" href="codex/">` (and the closing tag to `</a>`), and fill in the model and publish time. Any file that is not HTML must be added to the allow-list in `build.sh`.
+Put its files in a new folder with an `index.html` (in the private source repository) and add a card for it to the root `index.html`: copy an existing `<a class="card" href="...">` block and fill in the title, model and publish time. Any file that is not HTML must be added to the allow-list in `build.sh`.
