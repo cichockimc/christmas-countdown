@@ -1,15 +1,16 @@
 # Christmas countdown
 
-Static site on GitHub Pages (branch `main`, repository root). No build step except `claude/` (see README).
+Static site on GitHub Pages (branch `main`, repository root of the public repo). Sources are edited in the private repo `christmas-countdown-src` under `site/`; `build.sh` encrypts every HTML page with StatiCrypt and writes the public repo. Never edit the public repo by hand. `claude/` has its own bundling step (see README).
 
 - `/` home page linking to each version
 - `/claude/` three.js version
 - `/codex/` reserved, not published
 - `/kreska/` hand-drawn version, built under the KRESKA rules below
+- `/patchwork/` family version, also built under the KRESKA rules (its own stage classes: `s-early`, `s-mid`, `s-week`, `s-eve`, `s-day`)
 
-## KRESKA (permanent design rule for `kreska/`)
+## KRESKA (permanent design rule for `kreska/` and `patchwork/`)
 
-KRESKA is the design philosophy of the Kreska version. Every change to `kreska/` must follow it, on desktop and mobile, in illustrations, animation, typography and written content.
+KRESKA is the design philosophy of the Kreska version. Every change to `kreska/` or `patchwork/` must follow it, on desktop and mobile, in illustrations, animation, typography and written content.
 
 ### Art direction
 - No AI-generated aesthetics or generic AI-designed websites.
