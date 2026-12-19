@@ -1,0 +1,13 @@
+{
+  "name": "christmas-countdown",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A 3D countdown to Christmas Day, built with three.js.",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=esm --target=es2020 --outfile=app.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
+}
