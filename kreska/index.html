@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas countdown · Kreska</title>
+<meta name="description" content="A hand-drawn countdown to Christmas Day 2026, with an overworked Santa and a worried reindeer.">
+<meta name="theme-color" content="#f4ecdc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 6 L12 52 L52 52 Z' fill='%233e6a4e' stroke='%23231d18' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'Fraunces'; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url(fonts/fraunces-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url(fonts/fraunces-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Patrick Hand'; font-style: normal; font-display: swap; font-weight: 400;
+  src: url(fonts/patrick-hand-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Patrick Hand'; font-style: normal; font-display: swap; font-weight: 400;
+  src: url(fonts/patrick-hand-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+:root {
+  --paper: #f4ecdc; --paper-dark: #e9dcc2; --ink: #231d18; --ink-soft: #5a4f44;
+  --red: #a8443b; --green: #3e6a4e; --mustard: #cf9a3c; --brown: #84583a; --night: #34405a;
+  --hand: 'Patrick Hand', 'Comic Neue', 'Segoe Print', sans-serif;
+  --serif: 'Fraunces', Georgia, serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh; min-height: 100dvh;
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.27 0 0 0 0 0.18 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--ink);
+  font-family: var(--hand);
+  overflow-x: hidden;
+}
+a { color: inherit; }
+.back { position: absolute; top: 12px; left: 16px; font-size: 17px; color: var(--ink-soft); text-decoration: none; z-index: 5; }
+.back:hover { text-decoration: underline; }
+svg.art { display: block; width: 100%; height: auto; overflow: visible; }
+.art .ink { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.art [stroke="ink"] { stroke: var(--ink); }
+
+.room { position: relative; max-width: 1320px; margin: 0 auto; padding: 46px clamp(14px, 3vw, 44px) 0; }
+.wall { display: grid; grid-template-columns: 0.72fr 2.6fr 0.95fr; gap: clamp(16px, 3vw, 44px); align-items: start; }
+.window { margin-top: 26px; transform: rotate(-1deg); }
+.side { display: flex; flex-direction: column; gap: 26px; padding-top: 34px; }
+
+/* The countdown board: a sheet nailed to the wall with cards on a string */
+.board {
+  position: relative; padding: 26px clamp(14px, 2.4vw, 34px) 30px;
+  background: #fbf6ea; border: 3px solid var(--ink);
+  border-radius: 255px 14px 225px 12px / 12px 225px 14px 255px;
+  transform: rotate(0.6deg);
+  box-shadow: 5px 6px 0 rgba(35, 29, 24, 0.12);
+}
+.board .nail { position: absolute; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink-soft); }
+.board .nail.l { left: 16px; } .board .nail.r { right: 18px; top: 12px; }
+.board-title { margin: 0 0 4px 6px; font-size: clamp(19px, 2vw, 25px); color: var(--ink-soft); transform: rotate(-1.5deg); }
+.string { position: absolute; left: 3%; width: 94%; top: clamp(62px, 6.2vw, 74px); height: 40px; pointer-events: none; }
+.cards { position: relative; display: flex; justify-content: space-between; gap: clamp(8px, 1.4vw, 18px); padding-top: 14px; }
+.card {
+  position: relative; flex: 1; min-width: 0; margin: 0; text-align: center;
+  padding: clamp(16px, 2vw, 24px) 4px clamp(10px, 1vw, 14px);
+  background: var(--paper); border: 2.5px solid var(--ink);
+  border-radius: 8px 3px 10px 4px / 4px 10px 3px 8px;
+  transform-origin: 50% -10px;
+}
+.card:nth-child(1) { transform: rotate(-2.5deg); }
+.card:nth-child(2) { transform: rotate(1.5deg) translateY(4px); }
+.card:nth-child(3) { transform: rotate(-1deg) translateY(7px); }
+.card:nth-child(4) { transform: rotate(3deg) translateY(3px); }
+.card::before { /* clothes peg */
+  content: ''; position: absolute; top: -16px; left: 50%; width: 9px; height: 26px; margin-left: -4px;
+  background: #c9a06a; border: 2px solid var(--ink); border-radius: 3px;
+}
+.num {
+  display: block; font-family: var(--serif); font-weight: 650; font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  font-size: clamp(48px, 6.4vw, 108px); line-height: 0.95; font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+}
+.card:nth-child(1) .num { color: var(--red); }
+.card:nth-child(4) .num { color: var(--green); }
+.card figcaption { margin-top: 6px; font-size: clamp(14px, 1.5vw, 19px); letter-spacing: 0.16em; color: var(--ink-soft); }
+.card.swing { animation: swing 1.4s ease-out; }
+@keyframes swing {
+  0% { rotate: 0deg; } 20% { rotate: 4deg; } 45% { rotate: -2.5deg; } 70% { rotate: 1deg; } 100% { rotate: 0deg; }
+}
+.message { display: none; padding: 18px 8px 6px; }
+.message p { margin: 0; }
+.message .en { font-family: var(--serif); font-weight: 600; font-size: clamp(30px, 4vw, 54px); line-height: 1.12; color: var(--red); }
+.message .pl { margin-top: 16px; font-size: clamp(26px, 3vw, 40px); color: var(--green); transform: rotate(-1.5deg); }
+
+/* Notes pinned to the wall */
+.note {
+  position: relative; padding: 18px 18px 16px; background: #fbf6ea;
+  border: 2.5px solid var(--ink); border-radius: 3px 9px 4px 12px / 10px 3px 12px 4px;
+  font-size: 19px; line-height: 1.3;
+}
+.note::before { content: ''; position: absolute; top: -8px; left: 46%; width: 14px; height: 14px; border-radius: 50%; background: var(--red); border: 2px solid var(--ink); }
+.wigilia { transform: rotate(2deg); }
+.wigilia h2 { margin: 0 0 4px; font-family: var(--serif); font-weight: 600; font-size: 25px; color: var(--green); }
+.wigilia .when { margin: 0 0 8px; font-size: 16px; color: var(--ink-soft); }
+.wigilia .left { margin: 0; font-size: 21px; }
+.todo { transform: rotate(-2.5deg); font-size: 18px; width: 74%; margin-left: 2%; }
+.todo h3 { margin: 0 0 6px; font-weight: 400; font-size: 18px; text-decoration: underline; }
+.todo ol { margin: 0; padding-left: 22px; }
+.todo .done { position: relative; }
+.todo .done::after { content: '✓'; position: absolute; left: -38px; top: -4px; font-size: 24px; color: var(--red); }
+
+/* The floor and the cast */
+.floor {
+  position: relative; display: grid; grid-template-columns: 1.35fr 0.75fr 0.5fr 1.2fr;
+  align-items: end; gap: 0 clamp(6px, 2vw, 26px); margin-top: clamp(-150px, -9vw, -40px);
+}
+.floor::after {
+  content: ''; position: absolute; left: -40px; right: -40px; bottom: 6px; height: 3px; background: var(--ink);
+  border-radius: 3px; transform: rotate(-0.3deg);
+}
+.santa { z-index: 1; } .lights { padding-bottom: 4px; } .ladder { align-self: end; } .reindeer { z-index: 1; }
+.below { height: 70px; }
+
+/* States set by the script */
+.xmas .cards, .xmas .board-title, .xmas .string { display: none; }
+.xmas .message { display: block; }
+.show-xmas, .show-close, .show-final, .show-wigilia, .eyes-open { display: none; }
+.xmas .show-xmas, .close .show-close, .final .show-close, .final .show-final, .wigilia-on .show-wigilia { display: inline; }
+.xmas .hide-xmas { display: none; }
+.final .eyes-open.one { display: inline; } .final .eyes-closed.one { display: none; }
+.xmas .eyes-open { display: inline; } .xmas .eyes-closed { display: none; }
+.headline { display: none; } .stage-far .h-far, .stage-near .h-near, .close .h-close, .final .h-final { display: inline; }
+
+/* Character animation (only when motion is welcome) */
+@media (prefers-reduced-motion: no-preference) {
+  .breath { animation: breath 4.6s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+  @keyframes breath { 50% { transform: translateY(-2.5px) scaleY(1.02); } }
+  .blink .eye-white, .blink .pupil { transform: scaleY(0.1); transform-box: fill-box; transform-origin: center; }
+  .eye-white, .pupil { transition: transform 0.08s, translate 0.5s ease; }
+  .glance .pupil { translate: 6px 2px; }
+  .hoof { transform-box: fill-box; transform-origin: 50% 0; }
+  .tap .hoof { animation: tap 0.32s ease-in-out 4; }
+  @keyframes tap { 50% { transform: rotate(-14deg); } }
+  .scratch .scratch-arm { animation: scratch 0.5s ease-in-out 3; transform-box: fill-box; transform-origin: 100% 100%; }
+  @keyframes scratch { 50% { transform: rotate(18deg); } }
+  .tug .tug-arm { animation: tug 0.6s ease-in-out 2; transform-box: fill-box; transform-origin: 0 50%; }
+  @keyframes tug { 50% { transform: rotate(-10deg) translateX(-3px); } }
+  .flake { animation: fall linear infinite; }
+  @keyframes fall { from { transform: translateY(-30px); } to { transform: translateY(300px); } }
+  .write { animation: write 2.6s steps(40) both; }
+  @keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+}
+.bulb { fill: #d8d0bf; } .xmas .bulb.r { fill: #d9534a; } .xmas .bulb.g { fill: #5b9a6b; } .xmas .bulb.y { fill: #ebbd4e; } .xmas .bulb.b { fill: #6f95c8; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .room { padding-top: 40px; }
+  .wall { grid-template-columns: 1fr; gap: 26px; }
+  .window, .todo { display: none; }
+  .side { padding-top: 0; flex-direction: row; justify-content: center; }
+  .wigilia { max-width: 320px; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; }
+  .string { display: none; }
+  .num { font-size: clamp(58px, 19vw, 96px); }
+  .floor { grid-template-columns: 1fr 1fr; grid-template-areas: "santa reindeer" "lights lights"; margin-top: 18px; }
+  .santa { grid-area: santa; } .reindeer { grid-area: reindeer; }
+  .lights { grid-area: lights; width: 55%; margin: 0 auto; }
+  .floor::after { bottom: auto; top: calc(100% - 92px); }
+  .ladder { display: none; }
+}
+</style>
+</head>
+<body class="stage-near">
+<a class="back" href="../">← all versions</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
+    <feDisplacementMap in="SourceGraphic" scale="3.2"/>
+  </filter>
+</svg>
+
+<h1 class="sr">Countdown to Christmas Day 2026</h1>
+<p class="sr" id="sr" aria-live="polite"></p>
+
+<main class="room">
+  <div class="wall">
+    <!-- Window: snow outside, and on Wigilia evening the first star -->
+    <div class="window" aria-hidden="true">
+      <svg class="art" viewBox="0 0 240 290">
+        <defs><clipPath id="glass"><rect x="34" y="34" width="172" height="196"/></clipPath></defs>
+        <g filter="url(#wobble)">
+          <rect x="34" y="34" width="172" height="196" fill="var(--night)"/>
+          <g clip-path="url(#glass)" fill="#f4ecdc">
+            <path d="M34 214 C 80 196, 130 206, 206 190 L 206 232 L 34 232 Z" opacity="0.95"/>
+            <path d="M150 205 l10 -30 l10 30 z M168 204 l8 -22 l8 22 z" fill="#2c4436"/>
+            <g class="show-wigilia"><path d="M74 72 l4 9 l10 1 l-8 6 l3 10 l-9 -6 l-9 6 l3 -10 l-8 -6 l10 -1 z" fill="var(--mustard)" stroke="var(--ink)" stroke-width="1.5"/></g>
+            <circle class="flake" cx="60" cy="40" r="2.6" style="animation-duration:9s"/>
+            <circle class="flake" cx="96" cy="20" r="2" style="animation-duration:11s;animation-delay:-4s"/>
+            <circle class="flake" cx="128" cy="60" r="2.8" style="animation-duration:8s;animation-delay:-2s"/>
+            <circle class="flake" cx="170" cy="10" r="2.2" style="animation-duration:12s;animation-delay:-7s"/>
+            <circle class="flake" cx="190" cy="50" r="2.6" style="animation-duration:10s;animation-delay:-5s"/>
+            <circle class="flake" cx="44" cy="0" r="2" style="animation-duration:13s;animation-delay:-9s"/>
+            <circle class="flake" cx="112" cy="-10" r="2.4" style="animation-duration:10.5s;animation-delay:-1s"/>
+            <circle class="flake" cx="150" cy="30" r="1.8" style="animation-duration:14s;animation-delay:-11s"/>
+          </g>
+          <rect x="34" y="34" width="172" height="196" class="ink" stroke-width="4"/>
+          <path class="ink" d="M120 34 L120 230 M34 128 L206 128" stroke-width="5"/>
+          <rect x="22" y="226" width="196" height="16" fill="var(--paper-dark)" class="ink"/>
+          <path d="M18 18 C 40 60, 30 150, 44 250 L 16 250 Z" fill="var(--red)" class="ink"/>
+          <path d="M222 18 C 200 70, 212 150, 198 250 L 226 250 Z" fill="var(--red)" class="ink"/>
+          <path class="ink" d="M10 18 L 232 16" stroke-width="5"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- The countdown -->
+    <section class="board" aria-label="Countdown to Christmas Day">
+      <span class="nail l"></span><span class="nail r"></span>
+      <p class="board-title">Till Christmas Day</p>
+      <svg class="string" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 C 300 34, 700 30, 1000 6" fill="none" stroke="#231d18" stroke-width="2.5"/></svg>
+      <div class="cards">
+        <figure class="card"><span class="num" id="days">--</span><figcaption>DAYS</figcaption></figure>
+        <figure class="card"><span class="num" id="hours">--</span><figcaption>HOURS</figcaption></figure>
+        <figure class="card" id="minCard"><span class="num" id="minutes">--</span><figcaption>MINUTES</figcaption></figure>
+        <figure class="card"><span class="num" id="seconds">--</span><figcaption>SECONDS</figcaption></figure>
+      </div>
+      <div class="message">
+        <p class="en write">Merry Christmas, you lovely bunch of absolute chaos!</p>
+        <p class="pl write" style="animation-delay:2.4s">Wesołych Świąt, Kochani ❤️</p>
+      </div>
+    </section>
+
+    <div class="side">
+      <aside class="note wigilia" lang="pl" aria-label="Odliczanie do Wigilii">
+        <h2>Wigilia</h2>
+        <p class="when">24 grudnia, 17:00 czasu polskiego<br>(16:00 w Londynie)</p>
+        <p class="left" id="wigilia">…</p>
+      </aside>
+      <aside class="note todo" aria-label="Santa's to-do list">
+        <h3>To do (S.)</h3>
+        <ol><li>Presents</li><li>Sleigh MOT</li><li class="done">Nap</li></ol>
+      </aside>
+    </div>
+  </div>
+
+  <div class="floor" aria-hidden="true">
+    <!-- Santa, asleep in the armchair with the paper on his belly -->
+    <div class="santa" id="santa">
+      <svg class="art" viewBox="0 0 430 350">
+        <g filter="url(#wobble)" stroke="#231d18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M72 300 C 58 200, 72 116, 136 92 C 196 70, 268 76, 306 104 C 350 136, 350 222, 344 300 Z" fill="var(--green)"/>
+          <path d="M96 120 C 120 104, 150 98, 170 100 M260 100 C 290 106, 316 124, 326 150" fill="none" stroke-width="2"/>
+          <path d="M86 232 C 150 216, 274 216, 334 234 L 338 290 L 84 290 Z" fill="#4f7d5f"/>
+          <!-- feet -->
+          <path d="M150 262 L 140 322 L 174 322 L 184 264 Z" fill="var(--red)"/>
+          <path d="M244 264 L 254 322 L 288 322 L 276 262 Z" fill="var(--red)"/>
+          <path d="M128 316 C 130 302, 172 300, 180 316 L 182 330 L 124 330 Z" fill="#231d18"/>
+          <path d="M250 316 C 252 304, 294 304, 302 322 L 302 330 L 248 330 Z" fill="#f7f1e4"/>
+          <path d="M256 314 L 298 316 M258 322 L 300 323" stroke="var(--red)" stroke-width="2.5"/>
+          <ellipse cx="290" cy="326" rx="4" ry="2.6" fill="#e8b997" stroke-width="1.5"/>
+          <path d="M342 333 C 344 312, 360 306, 372 312 L 376 300 L 396 304 L 392 334 Z" fill="#231d18"/>
+          <!-- arms of the chair -->
+          <path d="M40 216 C 40 190, 98 186, 104 216 L 104 304 L 46 304 Z" fill="var(--green)"/>
+          <path d="M318 216 C 322 188, 386 188, 388 216 L 386 304 L 320 304 Z" fill="var(--green)"/>
+          <path d="M46 304 L 388 304 L 384 320 L 50 320 Z" fill="#2f5440"/>
+          <path d="M72 320 L 68 336 M362 320 L 366 336" stroke-width="4"/>
+          <!-- body -->
+          <g class="breath">
+            <ellipse cx="212" cy="212" rx="96" ry="72" fill="var(--red)"/>
+            <path d="M120 226 C 170 244, 252 244, 304 226 L 302 244 C 252 262, 170 262, 122 244 Z" fill="#231d18"/>
+            <rect x="198" y="234" width="28" height="18" rx="2" fill="var(--mustard)"/>
+            <!-- the paper -->
+            <g class="hide-xmas" transform="translate(16 4)">
+              <path d="M150 168 L 262 160 L 270 232 L 156 240 Z" fill="#efe6d2"/>
+              <path d="M206 164 L 212 236" stroke-width="1.5"/>
+              <text x="160" y="184" font-family="Fraunces, Georgia, serif" font-size="9" font-weight="700" fill="#231d18" stroke="none" transform="rotate(-4 160 184)">THE NORTH POLE POST</text>
+              <g font-family="Patrick Hand, sans-serif" font-size="11" fill="#231d18" stroke="none">
+                <text class="headline h-far" x="160" y="200" transform="rotate(-4 160 200)"><tspan x="160">Plenty of time,</tspan><tspan x="161" dy="13">says man in armchair</tspan></text>
+                <text class="headline h-near" x="160" y="200" transform="rotate(-4 160 200)"><tspan x="160">Deadline “still ages</tspan><tspan x="161" dy="13">away”, insists Claus</tspan></text>
+                <text class="headline h-close" x="160" y="200" transform="rotate(-4 160 200)"><tspan x="160">Reindeer union asks</tspan><tspan x="161" dy="13">for urgent meeting</tspan></text>
+                <text class="headline h-final" x="160" y="200" transform="rotate(-4 160 200)"><tspan x="160">It is tonight.</tspan><tspan x="161" dy="13">Repeat: tonight.</tspan></text>
+              </g>
+              <path d="M218 212 L 258 209 M219 220 L 262 217 M220 228 L 250 226" stroke-width="1.4"/>
+            </g>
+            <!-- arm -->
+            <path d="M128 168 C 112 186, 122 212, 152 214" fill="none" stroke-width="16" stroke="#231d18"/>
+            <path d="M128 168 C 112 186, 122 212, 152 214" fill="none" stroke-width="10" stroke="var(--red)"/>
+            <circle cx="156" cy="213" r="11" fill="#f1c9a5"/>
+          </g>
+          <!-- head, thrown back -->
+          <circle cx="206" cy="118" r="42" fill="#f1c9a5"/>
+          <path d="M160 122 C 150 164, 176 194, 206 196 C 238 194, 264 164, 252 122 C 240 144, 172 144, 160 122 Z" fill="#f7f1e4"/>
+          <path d="M184 136 C 194 128, 204 132, 206 138 C 208 132, 220 128, 230 136" fill="#f7f1e4"/>
+          <ellipse cx="206" cy="152" rx="6" ry="5" fill="#231d18" class="eyes-closed"/>
+          <circle cx="206" cy="124" r="7.5" fill="#e3998a"/>
+          <path class="eyes-closed" d="M182 110 Q 190 117 198 110" fill="none"/>
+          <path class="eyes-closed one" d="M214 110 Q 222 117 230 110" fill="none"/>
+          <g class="eyes-open"><circle cx="190" cy="110" r="3.6" fill="#231d18"/></g>
+          <g class="eyes-open one"><circle cx="222" cy="109" r="3.6" fill="#231d18"/></g>
+          <path d="M180 100 L 196 98 M216 98 L 232 101" stroke-width="5" stroke="#f7f1e4"/>
+          <path d="M180 100 L 196 98 M216 98 L 232 101" fill="none" stroke-width="1.5"/>
+          <path class="show-xmas" d="M188 160 Q 206 170 224 160" fill="none"/>
+          <!-- hat, slipping off -->
+          <g class="hide-xmas">
+            <path d="M168 88 C 190 74, 230 74, 248 88 L 244 98 C 226 88, 190 88, 172 98 Z" fill="#f7f1e4"/>
+            <path d="M172 86 C 150 58, 118 66, 98 96 L 110 106 C 128 84, 150 82, 176 92 Z" fill="var(--red)"/>
+            <circle cx="100" cy="104" r="11" fill="#f7f1e4"/>
+          </g>
+          <!-- Christmas: paper crown from a cracker, and a mug -->
+          <g class="show-xmas">
+            <path d="M170 86 L 176 64 L 190 78 L 204 58 L 218 78 L 234 62 L 240 88 Z" fill="var(--mustard)"/>
+            <path d="M262 186 L 296 184 L 294 222 C 290 230, 266 230, 264 222 Z" fill="#f7f1e4"/>
+            <path d="M296 192 C 310 192, 310 212, 294 212" fill="none"/>
+            <path d="M270 176 C 266 168, 274 164, 270 156 M282 176 C 278 168, 286 164, 282 156" fill="none" stroke-width="2"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Elf with the fairy lights -->
+    <div class="lights" id="lightsElf">
+      <svg class="art" viewBox="0 0 260 210">
+        <g filter="url(#wobble)" stroke="#231d18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 200 C 34 170, 46 132, 80 128 C 110 126, 122 160, 118 200 Z" fill="var(--green)"/>
+          <path d="M34 200 C 46 186, 70 188, 80 200 M80 200 C 92 186, 118 186, 126 200" fill="none"/>
+          <path d="M60 200 L 60 186 M100 200 L 102 186" stroke="var(--red)" stroke-width="6"/>
+          <circle cx="80" cy="104" r="26" fill="#f1c9a5"/>
+          <path d="M54 102 L 40 92 L 56 110 Z M106 102 L 120 90 L 104 110 Z" fill="#f1c9a5"/>
+          <path d="M54 94 C 56 66, 76 48, 110 40 C 104 56, 104 70, 108 92 C 92 82, 70 84, 54 94 Z" fill="var(--red)"/>
+          <circle cx="112" cy="38" r="7" fill="#f7f1e4"/>
+          <circle cx="72" cy="104" r="2.8" fill="#231d18"/><circle cx="90" cy="104" r="2.8" fill="#231d18"/>
+          <path d="M66 95 L 76 97 M86 94 L 95 92" stroke-width="2"/>
+          <path d="M76 118 L 88 117" stroke-width="2.4"/>
+          <path d="M88 117 C 90 122, 94 122, 95 118" fill="#d9776b" stroke-width="2"/>
+          <path class="tug-arm" d="M110 150 C 130 152, 146 146, 160 140" fill="none" stroke-width="9"/>
+          <path d="M56 150 C 70 166, 100 164, 128 158" fill="none" stroke-width="9"/>
+          <!-- the tangle -->
+          <path d="M150 150 C 120 120, 200 100, 196 140 C 192 180, 130 170, 160 130 C 180 104, 230 140, 206 160 C 188 176, 150 150, 176 126 C 196 108, 222 168, 180 172 C 150 176, 146 140, 182 140 C 212 140, 210 112, 190 118 M206 160 C 220 172, 236 186, 250 200 M150 150 C 130 170, 120 186, 100 200" fill="none" stroke-width="2"/>
+          <ellipse class="bulb r" cx="160" cy="130" rx="4" ry="6"/>
+          <ellipse class="bulb g" cx="196" cy="140" rx="4" ry="6"/>
+          <ellipse class="bulb y" cx="178" cy="170" rx="4" ry="6"/>
+          <ellipse class="bulb b" cx="206" cy="158" rx="4" ry="6"/>
+          <ellipse class="bulb r" cx="186" cy="118" rx="4" ry="6"/>
+          <ellipse class="bulb y" cx="150" cy="150" rx="4" ry="6"/>
+          <ellipse class="bulb g" cx="232" cy="184" rx="4" ry="6"/>
+          <ellipse class="bulb b" cx="118" cy="188" rx="4" ry="6"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Elf on the ladder, in charge of the cards -->
+    <div class="ladder" id="ladderElf">
+      <svg class="art" viewBox="0 0 190 380">
+        <g filter="url(#wobble)" stroke="#231d18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M34 372 L 92 40 M150 372 L 104 40" stroke="var(--brown)" stroke-width="8"/>
+          <path d="M34 372 L 92 40 M150 372 L 104 40" fill="none" stroke-width="1.5"/>
+          <path d="M46 300 L 138 300 M57 238 L 127 238 M68 176 L 116 176 M79 114 L 106 114" stroke="var(--brown)" stroke-width="6"/>
+          <path d="M84 150 L 84 172 M102 150 L 104 172" stroke="var(--red)" stroke-width="7"/>
+          <path d="M78 174 C 72 174, 70 168, 76 166 L 88 168 Z M100 174 C 108 176, 114 170, 108 166 L 100 168 Z" fill="#231d18"/>
+          <path d="M76 152 L 112 152 L 116 112 C 106 100, 82 100, 72 112 Z" fill="var(--green)"/>
+          <path d="M74 140 L 114 140" stroke-width="5"/>
+          <circle cx="94" cy="86" r="18" fill="#f1c9a5"/>
+          <path d="M76 84 L 64 76 L 78 92 Z M112 84 L 124 76 L 110 92 Z" fill="#f1c9a5"/>
+          <path d="M76 78 C 80 54, 98 40, 128 26 L 112 78 C 100 70, 86 70, 76 78 Z" fill="var(--green)"/>
+          <circle cx="130" cy="25" r="6.5" fill="var(--red)"/>
+          <circle cx="87" cy="86" r="2.4" fill="#231d18"/><circle cx="101" cy="85" r="2.4" fill="#231d18"/>
+          <path d="M88 97 C 92 95, 96 95, 100 97" fill="none" stroke-width="2"/>
+          <!-- holding up a spare card -->
+          <path d="M76 116 C 60 104, 50 88, 46 70" fill="none" stroke-width="9" stroke="var(--green)"/>
+          <path d="M28 30 L 62 28 L 64 70 L 30 72 Z" fill="#f4ecdc" transform="rotate(-6 46 50)"/>
+          <text x="35" y="62" font-family="Fraunces, Georgia, serif" font-size="30" font-weight="700" fill="var(--ink)" stroke="none" transform="rotate(-6 46 50)">7</text>
+          <path class="scratch-arm" d="M112 116 C 124 104, 124 92, 114 80" fill="none" stroke-width="9" stroke="var(--green)"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- The reindeer, harnessed and watching the board -->
+    <div class="reindeer" id="reindeer">
+      <svg class="art" viewBox="0 0 400 360">
+        <g filter="url(#wobble)" stroke="#231d18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <!-- a colleague checking in -->
+          <g class="show-close">
+            <path d="M398 120 C 372 118, 356 134, 360 158 C 364 176, 386 180, 398 176" fill="#9a6a47"/>
+            <path d="M376 122 C 372 100, 378 86, 370 70 M374 100 L 360 92 M384 120 C 392 98, 390 84, 398 74" fill="none" stroke="#5c3b22" stroke-width="5"/>
+            <circle cx="372" cy="146" r="3.4" fill="#231d18"/>
+            <path d="M364 134 Q 372 130 380 136" fill="none" stroke-width="2"/>
+            <path class="show-xmas" d="M362 112 L 368 96 L 378 108 L 388 94 L 396 110 Z" fill="var(--mustard)"/>
+          </g>
+          <path d="M396 0 L 396 352" stroke-width="4" class="show-close"/>
+          <!-- legs -->
+          <path d="M268 248 L 266 334 L 284 334 L 290 248 Z M300 244 L 304 334 L 322 334 L 320 244 Z" fill="#7a5034"/>
+          <path d="M176 250 L 178 334 L 196 334 L 198 250 Z" fill="#7a5034"/>
+          <g class="hoof"><path d="M144 248 L 140 334 L 158 334 L 166 248 Z" fill="#7a5034"/><path d="M138 332 L 160 332 L 160 342 L 136 342 Z" fill="#231d18"/></g>
+          <path d="M176 332 L 198 332 L 198 342 L 174 342 Z M264 332 L 286 332 L 286 342 L 262 342 Z M302 332 L 324 332 L 326 342 L 302 342 Z" fill="#231d18"/>
+          <!-- body -->
+          <ellipse cx="232" cy="214" rx="108" ry="56" fill="var(--brown)"/>
+          <path d="M334 196 C 352 184, 356 200, 342 210" fill="#f7f1e4"/>
+          <path d="M170 230 C 200 252, 250 256, 290 248" fill="none" stroke-width="2"/>
+          <!-- neck and head -->
+          <path d="M150 196 C 128 156, 118 124, 112 100 L 150 90 C 160 128, 178 160, 196 182 Z" fill="var(--brown)"/>
+          <path d="M132 64 C 136 42, 130 26, 140 8 M134 42 L 152 34 M136 26 L 124 14" fill="none" stroke="#5c3b22" stroke-width="6"/>
+          <path d="M112 62 C 106 42, 96 32, 102 12 M106 40 L 90 32" fill="none" stroke="#5c3b22" stroke-width="6"/>
+          <path d="M138 70 C 156 58, 166 66, 156 80 Z" fill="var(--brown)"/>
+          <ellipse cx="112" cy="90" rx="38" ry="30" fill="var(--brown)"/>
+          <ellipse cx="80" cy="102" rx="24" ry="17" fill="#a57452"/>
+          <ellipse cx="62" cy="98" rx="8" ry="7" fill="#231d18"/>
+          <path class="hide-xmas" d="M66 114 L 84 116" fill="none" stroke-width="2.5"/>
+          <path class="show-xmas" d="M66 112 Q 76 122 88 114" fill="none" stroke-width="2.5"/>
+          <g class="hide-xmas">
+            <ellipse class="eye-white" cx="110" cy="80" rx="9" ry="10.5" fill="#f7f1e4"/>
+            <circle class="pupil" cx="104" cy="81" r="4.4" fill="#231d18"/>
+            <path d="M98 66 Q 108 60 122 66" fill="none" stroke-width="2.5"/>
+          </g>
+          <path class="show-xmas" d="M100 82 Q 110 74 120 82" fill="none" stroke-width="2.5"/>
+          <!-- harness and bells -->
+          <g class="hide-xmas">
+            <path d="M162 172 C 178 210, 184 236, 178 262" fill="none" stroke="var(--red)" stroke-width="11"/>
+            <path d="M172 198 C 222 186, 292 186, 330 204" fill="none" stroke="var(--red)" stroke-width="9"/>
+            <circle cx="168" cy="202" r="7" fill="var(--mustard)"/><circle cx="176" cy="226" r="7" fill="var(--mustard)"/><circle cx="179" cy="250" r="7" fill="var(--mustard)"/>
+          </g>
+          <!-- sweat -->
+          <path class="show-close hide-xmas" d="M140 54 C 136 62, 136 68, 141 68 C 146 68, 146 62, 140 54 Z" fill="#9fc0d8" stroke-width="2"/>
+          <!-- Christmas: harness off, on the floor -->
+          <path class="show-xmas" d="M200 346 C 230 336, 260 352, 300 340 C 320 334, 340 346, 356 340" fill="none" stroke="var(--red)" stroke-width="8"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="below"></div>
+</main>
+
+<script>
+(() => {
+  // Christmas Day 2026, 00:00 in Europe/London (GMT in December, so UTC+0).
+  const XMAS = Date.UTC(2026, 11, 25, 0, 0, 0);
+  // Wigilia, 24 December 2026, 17:00 in Poland (CET, UTC+1), which is 16:00 in London.
+  const WIGILIA = Date.UTC(2026, 11, 24, 16, 0, 0);
+
+  const params = new URLSearchParams(location.search);
+  const sim = Date.parse(params.get('now') || '');
+  const offset = Number.isNaN(sim) ? 0 : sim - Date.now();
+  const now = () => Date.now() + offset;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const $ = (id) => document.getElementById(id);
+  const body = document.body;
+  const pad = (n) => String(n).padStart(2, '0');
+
+  function split(ms) {
+    let s = Math.ceil(ms / 1000);
+    const d = Math.floor(s / 86400); s -= d * 86400;
+    const h = Math.floor(s / 3600); s -= h * 3600;
+    const m = Math.floor(s / 60);
+    return { d, h, m, s: s - m * 60 };
+  }
+  const dni = (n) => (n === 1 ? 'dzień' : 'dni');
+
+  let last = {};
+  let lastSr = '';
+  function setText(id, v) { if (last[id] !== v) { $(id).textContent = v; last[id] = v; return true; } return false; }
+
+  function tick() {
+    const t = now();
+    const left = XMAS - t;
+    const xmas = left <= 0;
+    const wig = WIGILIA - t;
+
+    let stage = 'stage-far';
+    if (!xmas) {
+      const days = left / 864e5;
+      stage = days >= 7 ? 'stage-far' : days >= 2 ? 'stage-near' : left >= 6 * 36e5 ? 'stage-near close' : 'stage-near close final';
+    }
+    body.className = [xmas ? 'xmas' : stage, wig <= 0 ? 'wigilia-on' : ''].join(' ');
+
+    if (!xmas) {
+      const c = split(left);
+      setText('days', pad(c.d));
+      setText('hours', pad(c.h));
+      if (setText('minutes', pad(c.m)) && last.started && !calm) {
+        const card = $('minCard');
+        card.classList.remove('swing'); void card.offsetWidth; card.classList.add('swing');
+      }
+      setText('seconds', pad(c.s));
+      document.title = `${c.d}d ${pad(c.h)}h ${pad(c.m)}m ${pad(c.s)}s · Christmas countdown`;
+      const sr = `${c.d} days, ${c.h} hours and ${c.m} minutes until Christmas Day.`;
+      if (sr !== lastSr) { $('sr').textContent = sr; lastSr = sr; }
+    } else {
+      document.title = 'Merry Christmas!';
+      if (lastSr !== 'x') { $('sr').textContent = 'Merry Christmas, you lovely bunch of absolute chaos! Wesołych Świąt, Kochani!'; lastSr = 'x'; }
+    }
+
+    if (wig > 0) {
+      const w = split(wig);
+      setText('wigilia', `za ${w.d} ${dni(w.d)} ${w.h} godz. ${pad(w.m)} min ${pad(w.s)} s`);
+    } else {
+      setText('wigilia', xmas ? 'Była. Barszcz też.' : 'Już trwa. Ktoś właśnie wypatrzył pierwszą gwiazdkę.');
+    }
+    last.started = true;
+    setTimeout(tick, 1000 - (Date.now() % 1000) + 10);
+  }
+  tick();
+
+  if (calm) return;
+  // Small, occasional gestures. Nothing moves all the time.
+  const later = (min, max, fn) => setTimeout(fn, min + Math.random() * (max - min));
+  function act(el, cls, ms) { el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); }
+  const deer = $('reindeer');
+  (function blink() { act(deer, 'blink', 140); later(2800, 7000, blink); })();
+  (function glance() { act(deer, 'glance', 1700); later(9000, 16000, glance); })();
+  (function tap() {
+    if (!body.classList.contains('xmas') && !body.classList.contains('stage-far')) act(deer, 'tap', 1400);
+    later(body.classList.contains('close') ? 5000 : 11000, body.classList.contains('close') ? 9000 : 19000, tap);
+  })();
+  (function scratch() { act($('ladderElf'), 'scratch', 1600); later(14000, 24000, scratch); })();
+  (function tug() { if (!body.classList.contains('xmas')) act($('lightsElf'), 'tug', 1300); later(8000, 14000, tug); })();
+})();
+</script>
+</body>
+</html>
