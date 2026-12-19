@@ -9,7 +9,7 @@ Every page is password-protected: the HTML in this repository is encrypted with 
 | Path | What |
 | --- | --- |
 | `/` | Home page with a link to each version |
-| `/patchwork/` | Family version (Claude Opus 5.5), published 19 December 2026, 06:00 GMT |
+| `/patchwork/` | Family version (Claude Opus 5.5, Claude Fable 5.2), published 19 December 2026, 06:00 GMT |
 | [`/claude/`](https://cichockimc.github.io/christmas-countdown/claude/) | Claude version (Claude Opus 5.5), published 19 December 2026, 03:59 GMT |
 | `/kreska/` | Kreska version (Claude), hand-drawn, published 19 December 2026, 05:06 GMT |
 
