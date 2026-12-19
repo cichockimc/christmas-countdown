@@ -9,6 +9,7 @@ A 3D countdown to Christmas Day, in more than one version.
 | `/` | Home page with a link to each version |
 | [`/claude/`](https://cichockimc.github.io/christmas-countdown/claude/) | Claude version (Claude Opus 5.5), published 19 December 2026, 03:59 GMT |
 | `/codex/` | Reserved for the Codex version, not published yet |
+| `/kreska/` | Reserved for the Kreska version (Claude), not published yet |
 
 ## Claude version
 
@@ -36,6 +37,6 @@ npm run build   # bundles src/main.js into app.js
 
 GitHub Pages serves the repository root of `main`, so commit `claude/app.js` after building.
 
-## Adding the Codex version
+## Adding the Codex or Kreska version
 
-Put its files in `codex/` with an `index.html`. Then, in the root `index.html`, turn the Codex card into a link: change `<div class="card inactive" aria-disabled="true">` to `<a class="card" href="codex/">` (and its closing tag to `</a>`), and fill in the model and publish time.
+Put its files in `codex/` or `kreska/` with an `index.html`. Then, in the root `index.html`, turn that card into a link: change its `<div class="card inactive" aria-disabled="true">` to `<a class="card" href="codex/">` (or `href="kreska/"`, and the closing tag to `</a>`), and fill in the model and publish time.
