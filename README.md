@@ -1,26 +1,41 @@
 # Christmas countdown
 
-A 3D countdown to Christmas Day, built with [three.js](https://threejs.org/): particle digits that re-form every second, a spiral light tree, snow and bloom.
+A 3D countdown to Christmas Day, in more than one version.
 
 **Live:** https://cichockimc.github.io/christmas-countdown/
+
+| Path | What |
+| --- | --- |
+| `/` | Home page with a link to each version |
+| [`/claude/`](https://cichockimc.github.io/christmas-countdown/claude/) | Claude version (Claude Opus 5.5), published 19 December 2026, 03:59 GMT |
+| `/codex/` | Reserved for the Codex version, not published yet |
+
+## Claude version
+
+Built with [three.js](https://threejs.org/): particle digits that re-form every second, a spiral light tree, snow and bloom.
 
 - Counts down to midnight on 25 December in the viewer's time zone. Christmas Day shows a message with fireworks; from Boxing Day it counts to the next Christmas.
 - Drag to look around, tap or click for sparkles (Space or Enter also works).
 - Adjusts particle counts and effects for phones, and falls back to a plain text countdown without WebGL.
 
-## URL options
+URL options:
 
 | Option | Example | Effect |
 | --- | --- | --- |
-| `now` | `?now=2026-12-24T23:59:50` | Pretend the current local time is this |
-| `freeze` | `?now=2026-12-20T12:00:00&freeze` | Stop the clock at `now` (for screenshots) |
-| `quality` | `?quality=low` or `?quality=high` | Override the automatic quality setting |
+| `now` | `claude/?now=2026-12-24T23:59:50` | Pretend the current local time is this |
+| `freeze` | `claude/?now=2026-12-20T12:00:00&freeze` | Stop the clock at `now` (for screenshots) |
+| `quality` | `claude/?quality=low` or `claude/?quality=high` | Override the automatic quality setting |
 
-## Build
+Build:
 
 ```sh
+cd claude
 npm install
 npm run build   # bundles src/main.js into app.js
 ```
 
-GitHub Pages serves the repository root of `main`, so commit `app.js` after building.
+GitHub Pages serves the repository root of `main`, so commit `claude/app.js` after building.
+
+## Adding the Codex version
+
+Put its files in `codex/` with an `index.html`. Then, in the root `index.html`, turn the Codex card into a link: change `<div class="card inactive" aria-disabled="true">` to `<a class="card" href="codex/">` (and its closing tag to `</a>`), and fill in the model and publish time.

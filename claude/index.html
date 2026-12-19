@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Christmas countdown</title>
+  <meta name="description" content="A 3D countdown to Christmas Day.">
+  <meta name="theme-color" content="#03060f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Countdown to Christmas">
+  <meta property="og:description" content="Days, hours, minutes and seconds to Christmas Day, in 3D.">
+  <meta property="og:url" content="https://cichockimc.github.io/christmas-countdown/claude/">
+  <meta property="og:image" content="https://cichockimc.github.io/christmas-countdown/claude/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4l6 12h-4l9 13h-5l10 15H16l10-15h-5l9-13h-4z' fill='%2334c46a'/%3E%3Crect x='28' y='44' width='8' height='10' fill='%23a0622d'/%3E%3Ccircle cx='32' cy='6' r='4' fill='%23ffc14d'/%3E%3C/svg%3E">
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #03060f;
+      color: #fff;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    #scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    #scene:active { cursor: grabbing; }
+    #labels {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      transition: opacity 0.6s;
+    }
+    #labels.hidden { opacity: 0; }
+    .label {
+      position: absolute;
+      left: 0;
+      top: 0;
+      padding-left: 0.34em;
+      font-size: clamp(10px, 1.1vmin + 6px, 17px);
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: rgba(255, 232, 196, 0.8);
+      text-shadow: 0 0 12px rgba(255, 160, 70, 0.6);
+      will-change: transform;
+    }
+    #caption {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      padding: 0 16px;
+      text-align: center;
+      pointer-events: none;
+    }
+    #until {
+      margin: 0;
+      font-size: clamp(13px, 1vmin + 9px, 19px);
+      letter-spacing: 0.06em;
+      color: rgba(255, 244, 228, 0.92);
+      text-shadow: 0 0 14px rgba(255, 170, 80, 0.55);
+    }
+    #hint {
+      margin: 0.4em 0 0;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      color: rgba(196, 212, 255, 0.55);
+    }
+    .no-webgl #hint, .no-webgl #labels { display: none; }
+    #fallback {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 80%, #12224a, #03060f 70%);
+    }
+    #fallback[hidden] { display: none; }
+    .fb-time {
+      font-size: clamp(36px, 9vw, 96px);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #ffd98a;
+      text-shadow: 0 0 24px rgba(255, 170, 60, 0.7);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <h1 class="sr-only">Countdown to Christmas</h1>
+  <p id="sr-status" class="sr-only" aria-live="polite"></p>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="labels" aria-hidden="true">
+    <span class="label">Days</span>
+    <span class="label">Hours</span>
+    <span class="label">Minutes</span>
+    <span class="label">Seconds</span>
+  </div>
+  <div id="fallback" hidden><div class="fb-time"></div></div>
+  <div id="caption">
+    <p id="until">until Christmas Day</p>
+    <p id="hint">Drag to look around · Tap for sparkles</p>
+  </div>
+  <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;margin:0">This countdown needs JavaScript.</p></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
